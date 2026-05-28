@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>仕入登録</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+	<h2>仕入登録</h2>
+
+	<div class="form-container">
+
+		<form action="/buy" method="post">
+			<div class="form-row">
+				<label>仕入日:</label>
+				<input type="date" name="buyDate" required>
+			</div>
+			<div class="form-row">
+				<label>商品ID:</label>
+				<select name="productId">
+					<option value="">選択してください</option>
+					<option th:each="p : ${productList}" th:value="${p.id}" th:text="|${p.id} : ${p.name}|">
+					</option>
+				</select>
+			</div>
+
+			<div class="form-row">
+				<label>数量(kg):</label>
+				<input type="number" name="quantity" required>
+			</div>
+
+			<div class="form-row">
+				<label>仕入単価(kgあたり):</label>
+				<input type="number" name="unitPrice1" required>
+			</div>
+
+			<div class="form-row">
+				<label>販売単価(kgあたり):</label>
+				<input type="number" name="unitPrice2" required>
+			</div>
+
+
+
+			<button type="submit">登録</button>
+
+		</form>
+
+	</div>
+
+	<div class="back-link">
+		<a href="/menu">← 操作一覧に戻る</a>
+	</div>
+
+
+
+</body>
+
+</html>

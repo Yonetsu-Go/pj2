@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>売上登録</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+	<h2>売上登録</h2>
+
+	<div class="form-container">
+		<form action="/sale" method="post">
+			<div class="form-row">
+				<label>売上日:</label>
+				<input type="date" name="saleDate" required>
+			</div>
+
+			<div class="form-row">
+				<label>商品:</label>
+				<select name="productId">
+					<option value="">選択してください</option>
+					<option th:each="p : ${productList}" th:value="${p.id}" th:text="|${p.id} : ${p.name}|">
+					</option>
+				</select>
+			</div>
+
+			<div class="form-row">
+				<label>数量:</label>
+				<input type="number" name="quantity" required>
+			</div>
+
+			
+
+
+			<button type="submit">登録</button>
+
+		</form>
+	</div>
+
+	<div class="back-link">
+		<a href="/menu">← 操作一覧に戻る</a>
+	</div>
+
+</body>
+
+</html>

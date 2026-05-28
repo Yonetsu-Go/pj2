@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>仕入一覧</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+	<h2>仕入状況一覧</h2>
+
+	<table>
+		<tr>
+			<th>ID</th>
+			<th>仕入日</th>
+			<th>商品ID</th>
+			<th>数量(kg)</th>
+			<th>仕入単価(kgあたり)</th>
+			<th>販売単価(kgあたり)</th>
+			<th>削除</th>
+			<th>編集</th>
+
+		</tr>
+
+		<tr th:each="b : ${buyList}">
+			<td th:text="${b.id}"></td>
+			<td th:text="${b.buyDate}"></td>
+			<td th:text="${b.productId}"></td>
+			<td th:text="${b.quantity}"></td>
+			<td th:text="${b.unitPrice1}"></td>
+			<td th:text="${b.unitPrice2}"></td>
+			<td>
+				<form th:action="@{/del/{id}(id=${b.id})}">
+					<input type="submit" value="削除" />
+				</form>
+			</td>
+
+			<td>
+				<form th:action="@{/edit/{id}(id=${b.id})}">
+					<input type="submit" value="編集" />
+				</form>
+			</td>
+		</tr>
+
+	</table>
+
+	<a href="/menu">← 操作一覧に戻る</a><br>
+	<a href="/buy">← 仕入登録に戻る</a><br>
+
+
+</body>
+
+</html>

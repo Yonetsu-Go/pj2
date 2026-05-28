@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>日次売上</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+
+
+	<h2>日次売上レポート</h2>
+
+
+	<table border="1">
+	    <tr>
+	        <th>日付</th>
+	        <th>売上</th>
+	        <th>仕入</th>
+	        <th>利益</th>
+	    </tr>
+
+	    
+		<tr th:each="date : ${allDates}">
+		    <td th:text="${date}"></td>
+
+			<td th:text="${dailySales[date.toString()]}"></td>
+			<td th:text="${dailyPurchase[date.toString()]}"></td>
+			<td th:text="${dailyProfit[date.toString()]}"></td>
+
+			
+			
+		</tr>
+
+
+	</table>
+
+
+	<div class="back-link">
+		<a href="/menu">← 操作一覧に戻る</a>
+	</div>
+
+</body>
+
+</html>

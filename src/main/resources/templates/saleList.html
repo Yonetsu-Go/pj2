@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>売上一覧</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+	<h2>売上状況一覧</h2>
+
+	<table>
+		<tr>
+			<th>ID</th>
+			<th>売上日</th>
+			<th>商品ID</th>
+			<th>数量</th>
+			<th>削除</th>
+
+
+		</tr>
+
+		<tr th:each="s : ${saleList}" th:if="${s != null}">
+			<td th:text="${s.id}"></td>
+			<td th:text="${s.saleDate}"></td>
+			<td th:text="${s.productId}"></td>
+			<td th:text="${s.quantity}"></td>
+			
+			<td>
+				<form th:action="@{/saleDel/{id}(id=${s.id})}">
+					<input type="submit" value="削除" />
+				</form>
+			</td>
+
+			<td>
+				<form th:action="@{/saleEdit/{id}(id=${s.id})}">
+					<input type="submit" value="編集" />
+				</form>
+			</td>
+		</tr>
+
+	</table>
+
+	<a href="/menu">← 操作一覧に戻る</a><br>
+	<a href="/sale">← 売上登録に戻る</a><br>
+
+
+</body>
+
+</html>
